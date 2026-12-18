@@ -400,7 +400,8 @@ def get_optional_list(data: Dict[str, _V], key: str, obj: Callable[[_V], _T]) ->
 
 # if testing, raise an error for expected keys
 # otherwise return none to avoid key errors in prod
-if os.getenv("OSUPY_TEST") is None:
+OSUPY_TEST = os.getenv("OSUPY_TEST")
+if OSUPY_TEST is None:
 
     def get_required(data: Dict[str, _V], key: str):
         return data.get(key)
@@ -416,7 +417,9 @@ ISO_RE = re.compile(r"(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})Z")
 
 def fromisoformat(timestamp: str) -> datetime:
     if timestamp is None:
-        raise TypeError("timestamp cannot be None")
+        if OSUPY_TEST:
+            raise TypeError("timestamp cannot be None")
+        return None
 
     try:
         match = ISO_RE.match(timestamp)
