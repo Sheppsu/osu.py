@@ -220,6 +220,8 @@ class Mod(Enum, metaclass=FallbackEnum):
     Bubbles = "BU"
     
     SimplifiedRhythm = "SR"
+
+    RottenFruits = "RF"
     """
 
     Easy = "EZ"
@@ -291,6 +293,7 @@ class Mod(Enum, metaclass=FallbackEnum):
     MovingFast = "MF"
     Bubbles = "BU"
     SimplifiedRhythm = "SR"
+    RottenFruits = "RF"
 
 
 class Mods(IntFlag):
