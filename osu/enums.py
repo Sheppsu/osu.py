@@ -202,23 +202,23 @@ class Mod(Enum, metaclass=FallbackEnum):
     HoldOff = 'HO'
 
     AccuracyChallenge = 'AC'
-    
+
     Bloom = "BM"
-    
+
     NoRelease = "NR"
-    
+
     Depth = "DP"
-    
+
     Cover = "CO"
-    
+
     ScoreV2 = "SV2"
-    
+
     Synesthesia = "SY"
-    
+
     MovingFast = "MF"
-    
+
     Bubbles = "BU"
-    
+
     SimplifiedRhythm = "SR"
 
     RottenFruits = "RF"
