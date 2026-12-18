@@ -650,7 +650,7 @@ class UserBadge:
         self.awarded_at: datetime = fromisoformat(get_required(data, "awarded_at"))
         self.description: str = get_required(data, "description")
         self.image_url: str = get_required(data, "image_url")
-        self.image_2x_url = data["image@2x_url"]
+        self.image_2x_url = get_required(data, "image@2x_url")
         self.url: str = get_required(data, "url")
 
     def __repr__(self):
